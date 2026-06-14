@@ -1,0 +1,16 @@
+{% extends 'goods/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block content %}
+    <h1>{{title}}</h1>
+    {% for post in news %}
+    <h3>{{post.title}}</h3>
+    <p>{{post.text}}</p>
+        {% if post.avtor%}
+            <p>Автор: {{post.avtor}}, дата: {{post.date}}</p>
+        {% else %}
+            <p>Автор: <b>Admin</b>, дата: {{post.date}}</p>
+        {% endif %}
+    {% endfor %}
+{% endblock %}

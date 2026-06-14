@@ -25,7 +25,8 @@ INSTALLED_APPS = [ # хранить новые приложения
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'blog'
+    'blog',
+    'goods'
 ]
 
 MIDDLEWARE = [
