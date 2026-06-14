@@ -1,16 +1,45 @@
-{% extends 'goods/base.html' %}
+{% extends 'blog/base.html' %}
+{% load static %}
 
-{% block title %} {{title}} {% endblock %}
+{% block title %}Каталог — Кулстор{% endblock %}
 
 {% block content %}
-    <h1>{{title}}</h1>
-    {% for post in news %}
-    <h3>{{post.title}}</h3>
-    <p>{{post.text}}</p>
-        {% if post.avtor%}
-            <p>Автор: {{post.avtor}}, дата: {{post.date}}</p>
-        {% else %}
-            <p>Автор: <b>Admin</b>, дата: {{post.date}}</p>
-        {% endif %}
-    {% endfor %}
+<div class="container py-4">
+    <h2 class="mb-4" style="border-left: 4px solid #1e88e5; padding-left: 15px;">📂 Категории товаров</h2>
+
+    <div class="row g-4">
+        {% for category in categories %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="category-card-wrapper">
+                <div class="category-card">
+                    <a href="{{ category.get_absolute_url }}" class="category-link">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-img">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=Категория" class="category-img" alt="{{ category.name }}">
+                        {% endif %}
+                        <div class="category-overlay">
+                            <h3 class="category-title">{{ category.name }}</h3>
+                            <span class="category-btn">Перейти →</span>
+                        </div>
+                    </a>
+                </div>
+                {% if category.children.exists %}
+                <div class="subcategory-dropdown">
+                    <ul class="subcategory-list">
+                        {% for sub in category.children.all %}
+                            <li><a href="{{ sub.get_absolute_url }}">{{ sub.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>Категории временно не добавлены.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}
