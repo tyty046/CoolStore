@@ -20,6 +20,7 @@ ALLOWED_HOSTS = [] #ip сервера на котором надо будет в
 # Application definition
 
 INSTALLED_APPS = [ # хранить новые приложения
+    "unfold",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -29,6 +30,74 @@ INSTALLED_APPS = [ # хранить новые приложения
     'blog',
     'goods'
 ]
+
+UNFOLD = {
+    "SITE_TITLE": "Кулстор — Администрирование",
+    "SITE_HEADER": "Кулстор",
+    "SITE_SUBHEADER": "Управление интернет-магазином",
+    "SITE_ICON": "/static/admin/icon.png",          # путь к иконке 32x32
+    "SITE_LOGO": "/static/admin/logo_light.png",   # светлый логотип (на тёмном фоне)
+    "SITE_URL": "/",
+    "THEME": "dark",                                # тёмная тема по умолчанию
+    "COLORS": {
+        "primary": {
+            "500": "46 204 113", # Основной зелёный (--accent)
+            "600": "39 174 96",  # Тёмно-зелёный (--accent-hover)
+        },
+        "base": {
+            "900": "3 7 18",     # Очень тёмный фон
+            "800": "17 24 39",   # Фон карточек
+        },
+    },
+
+    "BORDER_RADIUS": "12px",
+    "TABS": [
+        {
+            "models": ["goods.Category", "goods.Goods"],
+            "items": [
+                {
+                    "title": "Категории",
+                    "icon": "folder",
+                    "link": "/admin/goods/category/",
+                },
+                {
+                    "title": "Товары",
+                    "icon": "inventory",
+                    "link": "/admin/goods/goods/",
+                },
+            ],
+        },
+    ],
+"SIDEBAR": {
+            "navigation": [
+                {
+                    "title": "Управление каталогом",
+                    "icon": "inventory",
+                    "items": [                     # ← ключ items обязателен!
+                        {"title": "Категории", "link": "/admin/goods/category/"},
+                        {"title": "Товары", "link": "/admin/goods/goods/"},
+                    ],
+                },
+                {
+                    "title": "Пользователи",
+                    "icon": "group",
+                    "items": [
+                        {"title": "Пользователи", "link": "/admin/auth/user/"},
+                        {"title": "Группы", "link": "/admin/auth/group/"},
+                    ],
+                },
+            ],
+        },
+    "STYLES": [
+        "/static/admin/custom_admin.css",
+        lambda request: "https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap",# дополнительные стили (шрифты, тени)
+    ],
+"FONTS": {
+        "sans": ["Tektur", "ui-sans-serif", "system-ui"],
+    },
+    "ENVIRONMENT": "prod",
+    "ENVIRONMENT_COLOR": "#1e88e5",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

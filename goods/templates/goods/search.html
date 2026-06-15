@@ -1,0 +1,49 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Поиск: {{ query }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Результаты поиска: «{{ query }}»</h2>
+
+    {% if not query %}
+        <p>Введите запрос для поиска.</p>
+    {% else %}
+        {% if category_results %}
+            <div class="mb-4">
+                <h3>Категории</h3>
+                <div class="row g-3">
+                    {% for cat in category_results %}
+                        <div class="col-md-3">
+                            <a href="{% url 'category_products' cat.slug %}" class="text-decoration-none">
+                                <div class="card bg-dark text-white p-3">{{ cat.name }}</div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if goods_results %}
+            <h3>Товары</h3>
+            <div class="row g-4">
+                {% for product in goods_results %}
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="product-card h-100">
+                            <a href="{% url 'product_detail' product.slug %}" class="text-decoration-none">
+                                <img src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/300x200?text=Нет+фото{% endif %}" class="card-img-top" alt="{{ product.name }}">
+                                <div class="product-info">
+                                    <h5 class="product-title">{{ product.name }}</h5>
+                                    <p class="product-price">{{ product.price }} ₽</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif not category_results %}
+            <div class="alert alert-info">Ничего не найдено.</div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

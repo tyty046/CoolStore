@@ -1,0 +1,15 @@
+{% load static %}
+<ul class="submenu-list">
+    {% for cat in categories %}
+        {% if cat.show_on_main %}
+        <li class="submenu-item {% if cat.children.exists %}has-children{% endif %}">
+            {% if cat.children.exists %}
+                <span class="submenu-link non-clickable">{{ cat.name }}</span>
+                {% include 'goods/_submenu.html' with categories=cat.children.all %}
+            {% else %}
+                <a href="{% url 'category_products' cat.slug %}" class="submenu-link">{{ cat.name }}</a>
+            {% endif %}
+        </li>
+        {% endif %}
+    {% endfor %}
+</ul>

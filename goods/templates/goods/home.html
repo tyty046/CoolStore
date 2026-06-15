@@ -12,25 +12,20 @@
         <div class="col-sm-6 col-md-4 col-lg-3">
             <div class="category-card-wrapper">
                 <div class="category-card">
-                    <a href="{{ category.get_absolute_url }}" class="category-link">
-                        {% if category.image %}
-                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-img">
-                        {% else %}
-                            <img src="https://via.placeholder.com/300x200?text=Категория" class="category-img" alt="{{ category.name }}">
-                        {% endif %}
-                        <div class="category-overlay">
-                            <h3 class="category-title">{{ category.name }}</h3>
-                            <span class="category-btn">Перейти →</span>
-                        </div>
-                    </a>
+                    {% if category.image %}
+    <img src="{{ category.image.url }}" class="category-img" alt="{{ category.name }}">
+{% else %}
+    <div class="no-image">
+        <i class="fas fa-folder-open"></i>
+    </div>
+{% endif %}
+                    <div class="category-name-overlay">
+                        <h3 class="category-title">{{ category.name }}</h3>
+                    </div>
                 </div>
                 {% if category.children.exists %}
-                <div class="subcategory-dropdown">
-                    <ul class="subcategory-list">
-                        {% for sub in category.children.all %}
-                            <li><a href="{{ sub.get_absolute_url }}">{{ sub.name }}</a></li>
-                        {% endfor %}
-                    </ul>
+                <div class="submenu-dropdown">
+                    {% include 'goods/_submenu.html' with categories=category.children.all %}
                 </div>
                 {% endif %}
             </div>

@@ -1,0 +1,96 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ category.name }} — Кулстор{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb" style="background: transparent;">
+        <li class="breadcrumb-item">
+            <a href="/catalog" class="breadcrumb-link">Каталог</a>
+        </li>
+        {% if category.parent_category %}
+            <li class="breadcrumb-item">
+                <a href="{% url 'category_products' category.parent_category.slug %}" class="breadcrumb-link">{{ category.parent_category.name }}</a>
+            </li>
+        {% endif %}
+        <li class="breadcrumb-item active text-white fw-bold" aria-current="page">{{ category.name }}</li>
+    </ol>
+</nav>
+
+    <h1 class="mb-4" style="border-left: 4px solid #1e88e5; padding-left: 15px;">{{ category.name }}</h1>
+
+    {% if page_obj %}
+        <div class="row g-4">
+            {% for product in page_obj %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="product-card h-100">
+                    <a href="{% url 'product_detail' product.slug %}" class="text-decoration-none">
+                        <div class="position-relative">
+                            {% if product.image %}
+    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+{% else %}
+    <div class="no-image">
+        <i class="fas fa-image"></i>
+    </div>
+{% endif %}
+                            <!-- Бейдж акций -->
+                            {% if product.old_price %}
+                                <span class="badge bg-danger position-absolute top-0 end-0 m-2">-{{ product.get_discount_percent }}%</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">{{ product.name }}</h5>
+{#                            <p class="text-muted small">{{ product.short_description|default:product.description|truncatechars:80 }}</p>#}
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div>
+                                    {% if product.old_price %}
+                                        <span class="text-muted text-decoration-line-through me-2">{{ product.old_price }} ₽</span>
+                                        <span class="product-price">{{ product.price }} ₽</span>
+                                    {% else %}
+                                        <span class="product-price">{{ product.price }} ₽</span>
+                                    {% endif %}
+                                </div>
+                                <div class="stock-badge">
+                                    {% if product.in_stock %}
+                                        <span class="text-success small"><i class="fas fa-check-circle"></i> В наличии</span>
+                                    {% else %}
+                                        <span class="text-danger small"><i class="fas fa-times-circle"></i> Нет в наличии</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Пагинация -->
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1">&laquo;&laquo;</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo;</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">&raquo;</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">&raquo;&raquo;</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        <div class="text-center text-muted mt-3 small">
+            Показано {{ page_obj.start_index }}–{{ page_obj.end_index }} из {{ page_obj.paginator.count }} товаров
+        </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="fw-bold text-white fs-5">В этой категории пока нет товаров.</p>
+    </div>
+{% endif %}
+</div>
+{% endblock %}

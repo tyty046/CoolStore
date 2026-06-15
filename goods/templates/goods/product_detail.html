@@ -1,0 +1,78 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Кулстор{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'catalog' %}" class="breadcrumb-link">Каталог</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'category_products' product.category.slug %}" class="breadcrumb-link">{{ product.category.name }}</a></li>
+            <li class="breadcrumb-item active text-white fw-bold">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <!-- Левая колонка: изображение -->
+        <div class="col-md-5">
+            <div class="product-detail-image-wrapper">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="product-detail-image" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/500x500?text=Нет+фото" class="product-detail-image" alt="Нет изображения">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Правая колонка: информация -->
+        <div class="col-md-7">
+            <h1 class="product-detail-title">{{ product.name }}</h1>
+            
+            <div class="product-detail-price-block">
+                {% if product.old_price %}
+                    <span class="old-price">{{ product.old_price }} ₽</span>
+                    <span class="current-price">{{ product.price }} ₽</span>
+                    <span class="discount-badge">-{{ product.old_price|floatformat:0|add:product.price|floatformat:0 }}%</span>
+                {% else %}
+                    <span class="current-price">{{ product.price }} ₽</span>
+                {% endif %}
+            </div>
+
+            <div class="stock-status mb-4">
+                {% if product.in_stock %}
+                    <span class="text-success"><i class="fas fa-check-circle"></i> В наличии ({{ product.stock }} шт.)</span>
+                {% else %}
+                    <span class="text-danger"><i class="fas fa-times-circle"></i> Нет в наличии</span>
+                {% endif %}
+            </div>
+
+            <div class="product-detail-actions">
+                <button class="btn btn-accent btn-lg w-100" {% if not product.in_stock %}disabled{% endif %}>
+                    <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                </button>
+            </div>
+
+            <div class="product-detail-description mt-5">
+                <h4>Описание</h4>
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+
+            {% if product.attributes %}
+            <div class="product-detail-attributes mt-4">
+                <h4>Характеристики</h4>
+                <table class="table table-dark table-bordered">
+                    {% for key, value in product.attributes.items %}
+                        <tr>
+                            <th style="width: 40%;">{{ key }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
