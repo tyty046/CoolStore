@@ -1,0 +1,10 @@
+.logo-icon{
+    height:45px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-icon:hover
+{
+    transform: scale(1.05);
+}
